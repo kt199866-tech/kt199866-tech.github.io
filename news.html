@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News | 鄭 嘉悦 オフィシャルサイト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:#DDD6CB;color:#111;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:1.9;min-height:100vh;display:flex;flex-direction:column}
+a{color:#111;text-decoration:none}
+p{margin:0}
+
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #E5E5E5;display:flex;justify-content:flex-end;padding:8px 16px}
+nav{display:flex}
+nav a{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;padding:6px 18px;min-height:44px;display:flex;align-items:center;border-left:1px solid #111;transition:color .2s}
+nav a:first-child{border-left:none}
+nav a:hover{color:#888}
+nav a.current{color:#999}
+
+main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:clamp(56px,8vw,96px) 5%}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:32px}
+h1{margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(44px,6vw,64px);letter-spacing:.12em;line-height:1.1}
+.back{display:inline-flex;align-items:center;gap:16px;background:#fff;padding:12px 36px;min-height:52px;font-size:15px;letter-spacing:.2em;transition:opacity .2s}
+.back:hover{opacity:.7}
+.back svg{width:40px;height:12px}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{font:inherit;font-size:14px;letter-spacing:.1em;padding:8px 20px;min-height:44px;background:transparent;border:1px solid #111;color:#111;cursor:pointer}
+.filters button[aria-pressed="true"]{background:#111;color:#fff}
+
+.cards{display:flex;flex-direction:column;gap:16px}
+.card{background:#fff;border:1px solid #C8C8C8;padding:28px 36px;transition:box-shadow .3s}
+.card:target{box-shadow:0 0 0 2px #111}
+.card .date{font-size:12px;color:#333}
+.card .cat{display:block;margin-top:20px;font-size:19px}
+.card .title{margin:4px 0 0;font-size:16px;font-weight:500}
+.card .body{margin-top:12px;font-size:14px;color:#333;white-space:pre-line}
+.empty{background:#fff;padding:28px 36px;color:#666}
+
+button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:2px}
+
+footer{background:#fff;border-top:1px solid #E5E5E5;padding:32px 5%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-size:12px;color:#666}
+footer .en{font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:.15em}
+footer a{letter-spacing:.2em;padding:12px 0;color:#666}
+@media(max-width:600px){header{padding:4px 8px}nav a{font-size:16px;padding:6px 10px}.card{padding:24px 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav aria-label="メインメニュー">
+    <a href="index.html#top">Top</a>
+    <a href="index.html#profile">Profile</a>
+    <a href="news.html" class="current" aria-current="page">News</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <div class="head">
+    <h1>News</h1>
+    <a class="back" href="index.html">トップへ <svg viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="#111" stroke-width="1.2"/></svg></a>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="カテゴリで絞り込む"></div>
+  <!-- ニュースの中身は news.js で編集します -->
+  <div class="cards" id="cards"></div>
+</main>
+
+<footer>
+  <span class="en">© 2026 KAETSU TEI. All Rights Reserved.</span>
+  <a href="#">PAGE TOP ↑</a>
+</footer>
+
+<script src="news.js"></script>
+<script>
+{
+  const all = (typeof NEWS !== 'undefined' ? NEWS : []).map((n, i) => ({ ...n, id: 'post-' + i }));
+  const cards = document.getElementById('cards');
+  const filters = document.getElementById('filters');
+  const cats = ['すべて', ...new Set(all.map(n => n.category).filter(Boolean))];
+  let current = 'すべて';
+
+  const render = () => {
+    cards.textContent = '';
+    const list = current === 'すべて' ? all : all.filter(n => n.category === current);
+    if (!list.length) {
+      const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'お知らせはまだありません。'; cards.appendChild(p);
+      return;
+    }
+    list.forEach(n => {
+      const art = document.createElement('article'); art.className = 'card'; art.id = n.id;
+      const d = document.createElement('span'); d.className = 'date'; d.textContent = n.date;
+      const c = document.createElement('span'); c.className = 'cat'; c.textContent = n.category;
+      const t = document.createElement('h2'); t.className = 'title'; t.textContent = n.title;
+      art.append(d, c, t);
+      if (n.body) { const b = document.createElement('p'); b.className = 'body'; b.textContent = n.body; art.appendChild(b); }
+      cards.appendChild(art);
+    });
+  };
+
+  // カテゴリが2つ以上あるときだけ絞り込みボタンを出す
+  if (cats.length > 2) {
+    cats.forEach(cat => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = cat;
+      b.setAttribute('aria-pressed', String(cat === current));
+      b.addEventListener('click', () => {
+        current = cat;
+        filters.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.textContent === cat)));
+        render();
+      });
+      filters.appendChild(b);
+    });
+  }
+
+  render();
+
+  // トップのカードから来たときは、その記事までスクロール
+  if (location.hash) {
+    const el = document.getElementById(location.hash.slice(1));
+    if (el) { el.scrollIntoView(); }
+  }
+}
+</script>
+</body>
+</html>
