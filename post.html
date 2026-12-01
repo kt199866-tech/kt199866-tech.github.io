@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News | 鄭 嘉悦 オフィシャルサイト</title>
+<meta name="description" content="鄭 嘉悦（てい かえつ／Kaetsu Tei）のブログ・お知らせ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;700&family=Noto+Sans+JP:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#222;font-family:'Noto Serif JP',serif;font-size:16px;line-height:1.9;min-height:100vh;display:flex;flex-direction:column}
+a{color:#222;text-decoration:none}
+p{margin:0}
+
+header{position:sticky;top:0;z-index:10;background:#fff;display:flex;justify-content:flex-end;padding:8px 16px}
+nav{display:flex}
+nav a{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;padding:6px 18px;min-height:44px;display:flex;align-items:center;border-left:1px solid #111;transition:color .2s}
+nav a:first-child{border-left:none}
+nav a:hover{color:#888}
+nav a.current{color:#999}
+
+main{flex:1;width:100%;max-width:980px;margin:0 auto;padding:24px 5% 72px;display:flex;flex-direction:column;gap:32px}
+.box{border:1px solid #D5D5D5}
+.cover{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;cursor:zoom-in;background:#EEE}
+.inner{padding:clamp(32px,6vw,64px) clamp(20px,10vw,100px)}
+.by{font-size:13px;color:#444}
+h1{margin:16px 0 20px;font-weight:500;font-size:clamp(28px,4vw,40px);line-height:1.4}
+.body p{white-space:pre-line}
+.body p+p{margin-top:1.4em}
+.gallery{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.gallery button{padding:0;border:none;background:#EEE;cursor:zoom-in;aspect-ratio:1/1;overflow:hidden}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.gallery button:hover img{transform:scale(1.04)}
+.share{margin-top:24px;padding-top:20px;border-top:1px solid #D5D5D5;display:flex;align-items:center;gap:12px;font-family:'Noto Sans JP',sans-serif;font-size:12px;color:#555}
+.share button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:none;background:transparent;cursor:pointer;margin-left:-12px}
+.share svg{width:18px;height:18px}
+
+.recent-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.recent-head h2{margin:0;font-size:17px;font-weight:500}
+.recent-head a{font-size:13px;padding:10px 0}
+.recent{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.mini{border:1px solid #D5D5D5;display:flex;flex-direction:column;min-height:260px;transition:border-color .2s}
+.mini:hover{border-color:#888}
+.mini img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#EEE}
+.mini .t{padding:24px 24px 0;font-size:17px;font-weight:700}
+.mini .e{padding:16px 24px 24px;font-size:14px;line-height:1.75;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+
+.notfound{border:1px solid #D5D5D5;padding:40px;text-align:center}
+
+dialog{border:none;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{display:block;max-width:96vw;max-height:88vh;object-fit:contain}
+.close{position:fixed;top:12px;right:12px;width:48px;height:48px;border:none;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer;border-radius:50%}
+.lb-nav{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:64px;border:none;background:rgba(255,255,255,.15);color:#fff;font-size:24px;cursor:pointer}
+.lb-prev{left:8px}.lb-next{right:8px}
+
+button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:2px}
+footer{padding:32px 5%;text-align:center;font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.08em;color:#444}
+@media(max-width:760px){.recent{grid-template-columns:minmax(0,1fr);gap:16px}.mini{min-height:0}}
+@media(max-width:600px){header{padding:4px 8px}nav a{font-size:16px;padding:6px 10px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav aria-label="メインメニュー">
+    <a href="index.html#top">Top</a>
+    <a href="index.html#profile">Profile</a>
+    <a href="news.html" class="current">News</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <div id="post"></div>
+
+  <section id="recent-wrap" hidden>
+    <div class="recent-head">
+      <h2>最新記事</h2>
+      <a href="news.html">すべて表示</a>
+    </div>
+    <div class="recent" id="recent" style="margin-top:20px"></div>
+  </section>
+
+</main>
+
+<dialog id="lightbox" aria-label="写真の拡大表示">
+  <img id="lb-img" alt="">
+  <button class="close" id="lb-close" type="button" aria-label="閉じる">×</button>
+  <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="前の写真">‹</button>
+  <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="次の写真">›</button>
+</dialog>
+
+<footer>© 2026 KAETSU TEI. All Rights Reserved.</footer>
+
+<script src="news.js"></script>
+<script>
+{
+  const all = (typeof NEWS !== 'undefined' ? NEWS : []);
+  const idOf = i => String(all.length - i);
+  const p = new URLSearchParams(location.search).get('p');
+  const index = all.findIndex((_, i) => idOf(i) === p);
+  const box = document.getElementById('post');
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  if (index < 0) {
+    box.appendChild(el('p', 'notfound', '記事が見つかりませんでした。'));
+  } else {
+    const n = all[index];
+    const imgs = (n.images || []).filter(Boolean);
+    document.title = n.title + ' | 鄭 嘉悦 オフィシャルサイト';
+
+    // ---- 記事本体 ----
+    const art = el('article', 'box');
+    if (imgs.length) {
+      const cover = el('img', 'cover'); cover.src = imgs[0]; cover.alt = n.title;
+      cover.addEventListener('click', () => openLb(0));
+      art.appendChild(cover);
+    }
+    const inner = el('div', 'inner');
+    inner.append(el('p', 'by', 'Kaetsu Tei ・ ' + n.date + ' ・ ' + (n.category || '')), el('h1', null, n.title));
+    const body = el('div', 'body');
+    String(n.body || '').split(/\n\s*\n/).forEach(para => { if (para.trim()) body.appendChild(el('p', null, para)); });
+    inner.appendChild(body);
+    if (imgs.length > 1) {
+      const g = el('div', 'gallery');
+      imgs.forEach((s, k) => {
+        if (k === 0) return;
+        const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', '写真' + (k + 1) + 'を拡大');
+        const im = el('img'); im.src = s; im.alt = ''; im.loading = 'lazy';
+        b.appendChild(im); b.addEventListener('click', () => openLb(k));
+        g.appendChild(b);
+      });
+      inner.appendChild(g);
+    }
+    // リンクをコピー
+    const share = el('div', 'share');
+    const copyBtn = el('button'); copyBtn.type = 'button'; copyBtn.setAttribute('aria-label', 'この記事のリンクをコピー');
+    copyBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>';
+    const copyMsg = el('span'); copyMsg.setAttribute('role', 'status');
+    copyBtn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(location.href); copyMsg.textContent = 'リンクをコピーしました'; }
+      catch (e) { copyMsg.textContent = location.href; }
+      setTimeout(() => { copyMsg.textContent = ''; }, 3000);
+    });
+    share.append(copyBtn, copyMsg);
+    inner.appendChild(share);
+    art.appendChild(inner);
+    box.appendChild(art);
+
+    // ---- 最新記事（この記事以外の新しい3件） ----
+    const others = all.map((m, i) => ({ m, i })).filter(x => x.i !== index).slice(0, 3);
+    if (others.length) {
+      const wrap = document.getElementById('recent-wrap'); wrap.hidden = false;
+      const rec = document.getElementById('recent');
+      others.forEach(({ m, i }) => {
+        const a = el('a', 'mini'); a.href = 'post.html?p=' + idOf(i);
+        const mi = (m.images || []).filter(Boolean);
+        if (mi.length) { const im = el('img'); im.src = mi[0]; im.alt = ''; im.loading = 'lazy'; a.appendChild(im); }
+        a.append(el('span', 't', m.title), el('span', 'e', String(m.body || '').replace(/\n+/g, ' ')));
+        rec.appendChild(a);
+      });
+    }
+
+    // ---- 写真の拡大表示 ----
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    let cur = 0;
+    const show = k => { cur = (k + imgs.length) % imgs.length; lbImg.src = imgs[cur]; };
+    function openLb(k) { show(k); if (lb.showModal) lb.showModal(); }
+    document.getElementById('lb-close').addEventListener('click', () => lb.close());
+    document.getElementById('lb-prev').addEventListener('click', () => show(cur - 1));
+    document.getElementById('lb-next').addEventListener('click', () => show(cur + 1));
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+    lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+    if (imgs.length < 2) { document.getElementById('lb-prev').hidden = true; document.getElementById('lb-next').hidden = true; }
+  }
+}
+</script>
+</body>
+</html>

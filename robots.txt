@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kt199866-tech.github.io/sitemap.xml

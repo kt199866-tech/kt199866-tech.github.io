@@ -4,49 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>News | 鄭 嘉悦 オフィシャルサイト</title>
+<meta name="description" content="鄭 嘉悦（てい かえつ／Kaetsu Tei）のお知らせ・ブログ一覧。">
+<link rel="canonical" href="https://kt199866-tech.github.io/news.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+JP:wght@400;500&display=swap">
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:#DDD6CB;color:#111;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:1.9;min-height:100vh;display:flex;flex-direction:column}
-a{color:#111;text-decoration:none}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#222;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:1.9;min-height:100vh;display:flex;flex-direction:column}
+a{color:#222;text-decoration:none}
 p{margin:0}
 
-header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #E5E5E5;display:flex;justify-content:flex-end;padding:8px 16px}
+header{position:sticky;top:0;z-index:10;background:#fff;display:flex;justify-content:flex-end;padding:8px 16px}
 nav{display:flex}
 nav a{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;padding:6px 18px;min-height:44px;display:flex;align-items:center;border-left:1px solid #111;transition:color .2s}
 nav a:first-child{border-left:none}
 nav a:hover{color:#888}
 nav a.current{color:#999}
 
-main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:clamp(56px,8vw,96px) 5%}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:32px}
-h1{margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(44px,6vw,64px);letter-spacing:.12em;line-height:1.1}
-.back{display:inline-flex;align-items:center;gap:16px;background:#fff;padding:12px 36px;min-height:52px;font-size:15px;letter-spacing:.2em;transition:opacity .2s}
-.back:hover{opacity:.7}
-.back svg{width:40px;height:12px}
-
+main{flex:1;width:100%;max-width:980px;margin:0 auto;padding:24px 5% 72px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.filters button{font:inherit;font-size:14px;letter-spacing:.1em;padding:8px 20px;min-height:44px;background:transparent;border:1px solid #111;color:#111;cursor:pointer}
-.filters button[aria-pressed="true"]{background:#111;color:#fff}
+.filters button{font:inherit;font-size:13px;letter-spacing:.1em;padding:6px 18px;min-height:44px;background:transparent;border:1px solid #CCC;color:#222;cursor:pointer}
+.filters button[aria-pressed="true"]{background:#222;border-color:#222;color:#fff}
 
-.cards{display:flex;flex-direction:column;gap:16px}
-.card{background:#fff;border:1px solid #C8C8C8;padding:28px 36px;transition:box-shadow .3s}
-.card:target{box-shadow:0 0 0 2px #111}
-.card .date{font-size:12px;color:#333}
-.card .cat{display:block;margin-top:20px;font-size:19px}
-.card .title{margin:4px 0 0;font-size:16px;font-weight:500}
-.card .body{margin-top:12px;font-size:14px;color:#333;white-space:pre-line}
-.empty{background:#fff;padding:28px 36px;color:#666}
+.cards{display:flex;flex-direction:column;gap:32px}
+.card{display:block;border:1px solid #D5D5D5;transition:border-color .2s}
+.card:hover{border-color:#888}
+.card .thumb{width:100%;aspect-ratio:16/7;object-fit:cover;display:block;background:#EEE}
+.card .txt{padding:clamp(24px,4vw,36px) clamp(20px,4vw,36px) 0}
+.by{font-size:11px;line-height:1.5;color:#333}
+.card h2{margin:28px 0 20px;font-size:clamp(22px,3vw,28px);font-weight:500;line-height:1.4}
+.card .excerpt{font-size:15px;min-height:4.8em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .foot{margin:28px clamp(20px,4vw,36px) 0;padding:16px 0 20px;border-top:1px solid #D5D5D5;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.card .tag{font-size:11px;letter-spacing:.1em;padding:1px 10px;border:1px solid #999;color:#555}
+.empty{border:1px solid #D5D5D5;padding:36px;color:#666}
 
 button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:2px}
-
-footer{background:#fff;border-top:1px solid #E5E5E5;padding:32px 5%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-size:12px;color:#666}
-footer .en{font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:.15em}
-footer a{letter-spacing:.2em;padding:12px 0;color:#666}
-@media(max-width:600px){header{padding:4px 8px}nav a{font-size:16px;padding:6px 10px}.card{padding:24px 20px}}
+footer{padding:32px 5%;text-align:center;font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.08em;color:#444}
+@media(max-width:600px){header{padding:4px 8px}nav a{font-size:16px;padding:6px 10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -62,52 +58,48 @@ footer a{letter-spacing:.2em;padding:12px 0;color:#666}
 </header>
 
 <main>
-  <div class="head">
-    <h1>News</h1>
-    <a class="back" href="index.html">トップへ <svg viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="#111" stroke-width="1.2"/></svg></a>
-  </div>
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">News</h1>
   <div class="filters" id="filters" role="group" aria-label="カテゴリで絞り込む"></div>
-  <!-- ニュースの中身は news.js で編集します -->
+  <!-- 記事の中身は news.js で編集します -->
   <div class="cards" id="cards"></div>
 </main>
 
-<footer>
-  <span class="en">© 2026 KAETSU TEI. All Rights Reserved.</span>
-  <a href="#">PAGE TOP ↑</a>
-</footer>
+<footer>© 2026 KAETSU TEI. All Rights Reserved.</footer>
 
 <script src="news.js"></script>
 <script>
 {
-  const all = (typeof NEWS !== 'undefined' ? NEWS : []).map((n, i) => ({ ...n, id: 'post-' + i }));
+  const src = (typeof NEWS !== 'undefined' ? NEWS : []);
+  const all = src.map((n, i) => ({ ...n, id: String(src.length - i) }));
   const cards = document.getElementById('cards');
   const filters = document.getElementById('filters');
   const cats = ['すべて', ...new Set(all.map(n => n.category).filter(Boolean))];
   let current = 'すべて';
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
   const render = () => {
     cards.textContent = '';
     const list = current === 'すべて' ? all : all.filter(n => n.category === current);
-    if (!list.length) {
-      const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'お知らせはまだありません。'; cards.appendChild(p);
-      return;
-    }
+    if (!list.length) { cards.appendChild(el('p', 'empty', '記事はまだありません。')); return; }
     list.forEach(n => {
-      const art = document.createElement('article'); art.className = 'card'; art.id = n.id;
-      const d = document.createElement('span'); d.className = 'date'; d.textContent = n.date;
-      const c = document.createElement('span'); c.className = 'cat'; c.textContent = n.category;
-      const t = document.createElement('h2'); t.className = 'title'; t.textContent = n.title;
-      art.append(d, c, t);
-      if (n.body) { const b = document.createElement('p'); b.className = 'body'; b.textContent = n.body; art.appendChild(b); }
-      cards.appendChild(art);
+      const a = el('a', 'card'); a.href = 'post.html?p=' + n.id;
+      const imgs = (n.images || []).filter(Boolean);
+      if (imgs.length) { const im = el('img', 'thumb'); im.src = imgs[0]; im.alt = ''; im.loading = 'lazy'; a.appendChild(im); }
+      const txt = el('div', 'txt');
+      const by = el('p', 'by'); by.append('Kaetsu Tei', document.createElement('br'), n.date);
+      txt.append(by, el('h2', null, n.title));
+      txt.appendChild(el('p', 'excerpt', String(n.body || '').replace(/\n+/g, ' ')));
+      a.appendChild(txt);
+      const foot = el('div', 'foot');
+      foot.append(el('span', null, 'Read more →'), el('span', 'tag', n.category));
+      a.appendChild(foot);
+      cards.appendChild(a);
     });
   };
 
-  // カテゴリが2つ以上あるときだけ絞り込みボタンを出す
   if (cats.length > 2) {
     cats.forEach(cat => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.textContent = cat;
+      const b = el('button', null, cat); b.type = 'button';
       b.setAttribute('aria-pressed', String(cat === current));
       b.addEventListener('click', () => {
         current = cat;
@@ -117,14 +109,7 @@ footer a{letter-spacing:.2em;padding:12px 0;color:#666}
       filters.appendChild(b);
     });
   }
-
   render();
-
-  // トップのカードから来たときは、その記事までスクロール
-  if (location.hash) {
-    const el = document.getElementById(location.hash.slice(1));
-    if (el) { el.scrollIntoView(); }
-  }
 }
 </script>
 </body>

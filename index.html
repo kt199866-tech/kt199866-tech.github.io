@@ -4,7 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>鄭 嘉悦 オフィシャルサイト | Kaetsu Tei</title>
-<meta name="description" content="鄭 嘉悦（Kaetsu Tei）のオフィシャルサイト。プロフィール、お知らせ、お問い合わせ。">
+<meta name="description" content="鄭 嘉悦（てい かえつ／Kaetsu Tei）のオフィシャルサイト。プロフィール、お知らせ、お問い合わせ。">
+<link rel="canonical" href="https://kt199866-tech.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="鄭 嘉悦 オフィシャルサイト">
+<meta property="og:title" content="鄭 嘉悦 オフィシャルサイト | Kaetsu Tei">
+<meta property="og:description" content="鄭 嘉悦（てい かえつ／Kaetsu Tei）のオフィシャルサイト。">
+<meta property="og:url" content="https://kt199866-tech.github.io/">
+<meta property="og:image" content="https://kt199866-tech.github.io/main.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Google Search Console の確認タグはこの下に貼る -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"鄭 嘉悦","alternateName":["Kaetsu Tei","てい かえつ","鄭嘉悦"],"url":"https://kt199866-tech.github.io/"}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;700&family=Noto+Sans+JP:wght@400;500&display=swap">
@@ -29,7 +41,10 @@ nav a.current{color:#999}
 .hero{position:relative;height:calc(100vh - 61px);height:calc(100svh - 61px);min-height:420px;width:100%;overflow:hidden;background:#C9CED4;display:flex;justify-content:center}
 /* 写真はページよりゆっくり動く（パララックス）。外側が動きの担当、内側がズーム演出の担当 */
 .hero-bg{position:absolute;left:0;right:0;top:0;height:100%;will-change:transform}
+/* 動画：同じフォルダに main.mp4 を置くと流れます。読み込み前や動画がないときは main.jpg を表示 */
 .hero-bg::before{content:'';position:absolute;inset:0;background:url('main.jpg') center/cover no-repeat;animation:heroZoom 2.4s cubic-bezier(.2,.7,.2,1) both}
+.hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:heroZoom 2.4s cubic-bezier(.2,.7,.2,1) both}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 45%,rgba(0,0,0,.18))}
 .hero-title{position:relative;margin-top:clamp(16px,3vh,40px);text-align:center;display:flex;flex-direction:column;align-items:center;text-shadow:0 0 12px rgba(255,255,255,.9),0 0 24px rgba(255,255,255,.7);animation:heroText 1.6s .5s ease-out backwards}
 .hero-title .en{font-size:clamp(56px,11vw,160px);font-weight:400;line-height:1.05;letter-spacing:.04em}
 .scroll-cue{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:.3em;color:#fff;text-shadow:0 0 8px rgba(0,0,0,.5);animation:heroText 1s 1.8s ease-out both}
@@ -63,7 +78,11 @@ ul.likes{margin:0;padding-left:1.2em;font-size:14px}
 .more-btn:hover{opacity:.7}
 .more-btn svg{width:40px;height:12px}
 .news-cards{display:flex;flex-direction:column;gap:16px}
-.news-card{display:block;background:#fff;border:1px solid #C8C8C8;padding:28px 36px}
+.news-card{display:flex;flex-wrap:wrap;background:#fff;border:1px solid #C8C8C8;transition:opacity .2s}
+.news-card:hover{opacity:.8}
+.news-card .thumb{flex:0 0 220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#EEE}
+.news-card .txt{flex:1 1 260px;min-width:0;padding:28px 36px;display:flex;flex-direction:column}
+@media(max-width:600px){.news-card .thumb{flex-basis:100%}.news-card .txt{padding:24px 20px}}
 .news-card .date{font-size:12px;color:#333}
 .news-card .cat{display:block;margin-top:20px;font-size:19px}
 .news-card .title{display:block;margin-top:4px;font-size:15px}
@@ -92,7 +111,7 @@ footer a{letter-spacing:.2em;padding:12px 0;color:#666}
   nav a{font-size:16px;padding:6px 10px}
   .profile-wrap{gap:32px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-bg::before,.hero-title,.scroll-cue{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-bg::before,.hero-bg video,.hero-title,.scroll-cue{animation:none}}
 </style>
 </head>
 <body>
@@ -107,7 +126,11 @@ footer a{letter-spacing:.2em;padding:12px 0;color:#666}
 </header>
 
 <section class="hero" id="top">
-  <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
+  <div class="hero-bg" id="hero-bg" aria-hidden="true">
+    <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="main.jpg">
+      <source src="main.mp4" type="video/mp4">
+    </video>
+  </div>
   <div class="hero-title" id="hero-title">
     <span class="en">Kaetsu Tei</span>
     <span class="sub">鄭 嘉悦 オフィシャルサイト</span>
@@ -132,14 +155,16 @@ footer a{letter-spacing:.2em;padding:12px 0;color:#666}
         <dt>身長</dt><dd>166cm</dd>
         <dt>お仕事</dt><dd>金融関係の会社員</dd>
       </dl>
-      <p>1998年生まれ。大学卒業後、金融業界に就職。現在は会社員として働きながら、自分らしいペースで毎日を過ごしている。仕事終わりは勉強や飲みと忙しく過ごしています。休日は習い事や旅行、ダイビングや登山など、海でも山でもアクティブに遊ぶのが好き。このサイトでは、プロフィールとちょっとした日々のことを紹介しています。</p>
-      <p class="bio-en">Born in 1998. After graduating from university, Kaetsu joined the financial industry and now works as a company employee, living life at an easygoing pace. After work, Kaetsu keeps busy with studying and nights out with friends. On days off, Kaetsu loves staying active, from lessons and travel to diving in the ocean and hiking in the mountains. This site shares a little about Kaetsu and everyday moments.</p>
+      <p>金融機関で働くアラサーOLです。平日は勉強と飲み、休日は習い事か旅行、海か山。潜って登って、生き急いでいると言われることもありますが、元気に人生を楽しんでいます。このサイトでは、気が向いたときに自分の生活を更新しています。</p>
+      <p class="bio-en">An almost-thirty office worker at a financial institution. Weekdays are for studying and drinks; weekends are for lessons or travel, the sea or the mountains. Diving down and climbing up, people sometimes say I live life in a hurry, but I&#39;m happily enjoying every bit of it. I update this site with bits of my life whenever I feel like it.</p>
       <div>
         <h4>Favorites</h4>
         <ul class="likes">
-          <li>ダイビング：海の中で過ごす静かな時間が好き</li>
-          <li>登山：山頂からの景色がごほうび</li>
-          <li>旅行：国内でも海外でも、知らない場所へ行くのが楽しみ</li>
+          <li>ダイビング</li>
+          <li>登山</li>
+          <li>海外旅行</li>
+          <li>グルメ</li>
+          <li>クラシック</li>
         </ul>
       </div>
     </div>
@@ -198,18 +223,23 @@ footer a{letter-spacing:.2em;padding:12px 0;color:#666}
 {
   // トップのニュース（最新3件）
   const box = document.getElementById('news-cards');
-  const items = (typeof NEWS !== 'undefined' ? NEWS : []).slice(0, 3);
+  const src = (typeof NEWS !== 'undefined' ? NEWS : []);
+  const items = src.slice(0, 3);
   if (!items.length) {
     const p = document.createElement('p'); p.className = 'news-empty'; p.textContent = 'お知らせはまだありません。'; box.appendChild(p);
   }
   items.forEach((n, i) => {
     const a = document.createElement('a');
     a.className = 'news-card';
-    a.href = 'news.html#post-' + i;
+    a.href = 'post.html?p=' + (src.length - i);
+    const imgs = (n.images || []).filter(Boolean);
+    if (imgs.length) { const im = document.createElement('img'); im.className = 'thumb'; im.src = imgs[0]; im.alt = ''; im.loading = 'lazy'; a.appendChild(im); }
+    const txt = document.createElement('div'); txt.className = 'txt';
     const d = document.createElement('span'); d.className = 'date'; d.textContent = n.date;
     const c = document.createElement('span'); c.className = 'cat'; c.textContent = n.category;
     const t = document.createElement('span'); t.className = 'title'; t.textContent = n.title;
-    a.append(d, c, t);
+    txt.append(d, c, t);
+    a.appendChild(txt);
     box.appendChild(a);
   });
 
@@ -239,6 +269,12 @@ footer a{letter-spacing:.2em;padding:12px 0;color:#666}
     }
     ticking = false;
   };
+  // 動画がないときは非表示にして写真を見せる／動きを減らす設定の人には動画を止める
+  const video = document.getElementById('hero-video');
+  if (video) {
+    video.addEventListener('error', () => video.remove(), true);
+    if (reduce) { video.removeAttribute('autoplay'); video.pause(); }
+  }
   if (!reduce) {
     window.addEventListener('scroll', () => {
       if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
