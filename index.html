@@ -225,6 +225,7 @@ footer a{letter-spacing:.2em;padding:12px 0;color:#666}
   const box = document.getElementById('news-cards');
   const src = (typeof NEWS !== 'undefined' ? NEWS : []);
   const items = src.slice(0, 3);
+  const thumbOf = n => n.image || ((n.images || []).filter(Boolean)[0]) || ((String(n.body || '').match(/\[\[([^\]]+)\]\]/) || [])[1] || '').trim();
   if (!items.length) {
     const p = document.createElement('p'); p.className = 'news-empty'; p.textContent = 'お知らせはまだありません。'; box.appendChild(p);
   }
@@ -232,8 +233,8 @@ footer a{letter-spacing:.2em;padding:12px 0;color:#666}
     const a = document.createElement('a');
     a.className = 'news-card';
     a.href = 'post.html?p=' + (src.length - i);
-    const imgs = (n.images || []).filter(Boolean);
-    if (imgs.length) { const im = document.createElement('img'); im.className = 'thumb'; im.src = imgs[0]; im.alt = ''; im.loading = 'lazy'; a.appendChild(im); }
+    const th = thumbOf(n);
+    if (th) { const im = document.createElement('img'); im.className = 'thumb'; im.src = th; im.alt = ''; im.loading = 'lazy'; a.appendChild(im); }
     const txt = document.createElement('div'); txt.className = 'txt';
     const d = document.createElement('span'); d.className = 'date'; d.textContent = n.date;
     const c = document.createElement('span'); c.className = 'cat'; c.textContent = n.category;

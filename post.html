@@ -30,6 +30,8 @@ main{flex:1;width:100%;max-width:980px;margin:0 auto;padding:24px 5% 72px;displa
 h1{margin:16px 0 20px;font-weight:500;font-size:clamp(28px,4vw,40px);line-height:1.4}
 .body p{white-space:pre-line}
 .body p+p{margin-top:1.4em}
+.inline-img{margin:1.6em 0}
+.inline-img img{display:block;width:100%;height:auto;cursor:zoom-in;background:#EEE}
 .gallery{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
 .gallery button{padding:0;border:none;background:#EEE;cursor:zoom-in;aspect-ratio:1/1;overflow:hidden}
 .gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
@@ -48,6 +50,36 @@ h1{margin:16px 0 20px;font-weight:500;font-size:clamp(28px,4vw,40px);line-height
 .mini .t{padding:24px 24px 0;font-size:17px;font-weight:700}
 .mini .e{padding:16px 24px 24px;font-size:14px;line-height:1.75;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 
+.comments{padding:clamp(32px,6vw,64px) clamp(20px,10vw,100px)}
+.comments h2{margin:0 0 8px;padding-bottom:20px;border-bottom:1px solid #D5D5D5;font-size:16px;font-weight:700;letter-spacing:.08em}
+.c-list{list-style:none;margin:0;padding:0}
+.c-item{padding:20px 0;border-bottom:1px solid #EEE}
+.c-replies{list-style:none;margin:12px 0 0;padding:0 0 0 20px;border-left:2px solid #EEE}
+.c-replies .c-item{border-bottom:none;padding:12px 0}
+.c-head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-family:'Noto Sans JP',sans-serif}
+.c-name{font-weight:500;font-size:14px}
+.c-date{font-size:12px;color:#888}
+.c-text{margin-top:6px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.c-deleted{margin-top:4px;font-size:13px;color:#999;font-style:italic;font-family:'Noto Sans JP',sans-serif}
+.c-actions{display:flex;gap:4px;margin-top:4px;margin-left:-10px}
+.c-actions button{font:inherit;font-family:'Noto Sans JP',sans-serif;font-size:12px;color:#666;background:none;border:none;padding:0 10px;min-height:36px;cursor:pointer}
+.c-actions button:hover{color:#111}
+.c-actions .danger{color:#A33}
+.c-empty{padding:20px 0;color:#888;font-size:14px;font-family:'Noto Sans JP',sans-serif}
+.c-form{display:flex;flex-direction:column;gap:10px;margin-top:24px;font-family:'Noto Sans JP',sans-serif}
+.c-form.reply{margin-top:12px}
+.c-form input,.c-form textarea{font:inherit;font-size:16px;border:1px solid #CCC;padding:10px 12px;background:#fff;color:#222;border-radius:0;width:100%}
+.c-form input{max-width:280px;height:44px}
+.c-form textarea{min-height:96px;resize:vertical}
+.c-form .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.c-form button{font:inherit;font-size:14px;letter-spacing:.15em;min-height:44px;padding:0 28px;border:none;background:#222;color:#fff;cursor:pointer}
+.c-form button.sub{background:transparent;color:#666;border:1px solid #CCC}
+.c-form button:disabled{opacity:.5;cursor:wait}
+.c-msg{font-size:13px;color:#A33;min-height:1em}
+.c-note{font-size:12px;color:#888}
+.c-admin{margin-top:28px;padding-top:16px;border-top:1px dashed #DDD;font-family:'Noto Sans JP',sans-serif;font-size:12px;color:#666;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.c-admin button{font:inherit;font-size:12px;min-height:36px;padding:0 14px;border:1px solid #CCC;background:#fff;cursor:pointer}
+.c-admin code{background:#F3F3F3;padding:2px 6px;user-select:all;overflow-wrap:anywhere}
 .notfound{border:1px solid #D5D5D5;padding:40px;text-align:center}
 
 dialog{border:none;padding:0;background:transparent;max-width:96vw;max-height:94vh}
@@ -85,6 +117,17 @@ footer{padding:32px 5%;text-align:center;font-family:'Cormorant Garamond',serif;
     <div class="recent" id="recent" style="margin-top:20px"></div>
   </section>
 
+  <section class="box comments" id="comments" hidden>
+    <h2>コメント</h2>
+    <ul class="c-list" id="c-list"></ul>
+    <form class="c-form" id="c-form">
+      <div class="row"><input id="c-name" name="name" maxlength="30" placeholder="お名前（ニックネームOK）" aria-label="お名前" required></div>
+      <textarea id="c-text" name="text" maxlength="1000" placeholder="コメントを追加…" aria-label="コメント" required></textarea>
+      <div class="row"><button type="submit">投稿する</button><span class="c-note">自分のコメントは、同じ端末・ブラウザからなら後で削除できます。</span></div>
+      <p class="c-msg" role="status"></p>
+    </form>
+    <div class="c-admin" id="c-admin" hidden></div>
+  </section>
 </main>
 
 <dialog id="lightbox" aria-label="写真の拡大表示">
@@ -97,10 +140,12 @@ footer{padding:32px 5%;text-align:center;font-family:'Cormorant Garamond',serif;
 <footer>© 2026 KAETSU TEI. All Rights Reserved.</footer>
 
 <script src="news.js"></script>
+<script src="firebase-config.js"></script>
 <script>
 {
   const all = (typeof NEWS !== 'undefined' ? NEWS : []);
   const idOf = i => String(all.length - i);
+  const thumbOf = n => n.image || ((n.images || []).filter(Boolean)[0]) || ((String(n.body || '').match(/\[\[([^\]]+)\]\]/) || [])[1] || '').trim();
   const p = new URLSearchParams(location.search).get('p');
   const index = all.findIndex((_, i) => idOf(i) === p);
   const box = document.getElementById('post');
@@ -110,7 +155,9 @@ footer{padding:32px 5%;text-align:center;font-family:'Cormorant Garamond',serif;
     box.appendChild(el('p', 'notfound', '記事が見つかりませんでした。'));
   } else {
     const n = all[index];
-    const imgs = (n.images || []).filter(Boolean);
+    window.POST_PAGE_ID = 'post-' + idOf(index);
+    const imgs = [n.image, ...(n.images || [])].filter(Boolean).filter((x, i, arr) => arr.indexOf(x) === i);
+    const galleryCount = imgs.length;
     document.title = n.title + ' | 鄭 嘉悦 オフィシャルサイト';
 
     // ---- 記事本体 ----
@@ -123,11 +170,34 @@ footer{padding:32px 5%;text-align:center;font-family:'Cormorant Garamond',serif;
     const inner = el('div', 'inner');
     inner.append(el('p', 'by', 'Kaetsu Tei ・ ' + n.date + ' ・ ' + (n.category || '')), el('h1', null, n.title));
     const body = el('div', 'body');
-    String(n.body || '').split(/\n\s*\n/).forEach(para => { if (para.trim()) body.appendChild(el('p', null, para)); });
+    // 本文：[[images/xxx.jpg]] と書いたところに写真を入れる
+    const inline = [];
+    String(n.body || '').split(/\n\s*\n/).forEach(para => {
+      para.split(/(\[\[[^\]]+\]\])/).forEach(part => {
+        const m = part.match(/^\[\[([^\]]+)\]\]$/);
+        if (m) {
+          const src = m[1].trim();
+          let k = imgs.indexOf(src);
+          if (k < 0) {
+            let j = inline.indexOf(src);
+            if (j < 0) { inline.push(src); j = inline.length - 1; }
+            k = imgs.length + j;
+          }
+          const fig = el('figure', 'inline-img');
+          const im = el('img'); im.src = src; im.alt = ''; im.loading = 'lazy';
+          im.addEventListener('click', () => openLb(k));
+          fig.appendChild(im);
+          body.appendChild(fig);
+        } else if (part.trim()) {
+          body.appendChild(el('p', null, part.replace(/^\n+|\n+$/g, '')));
+        }
+      });
+    });
+    imgs.push(...inline);
     inner.appendChild(body);
-    if (imgs.length > 1) {
+    if (galleryCount > 1) {
       const g = el('div', 'gallery');
-      imgs.forEach((s, k) => {
+      imgs.slice(0, galleryCount).forEach((s, k) => {
         if (k === 0) return;
         const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', '写真' + (k + 1) + 'を拡大');
         const im = el('img'); im.src = s; im.alt = ''; im.loading = 'lazy';
@@ -158,9 +228,9 @@ footer{padding:32px 5%;text-align:center;font-family:'Cormorant Garamond',serif;
       const rec = document.getElementById('recent');
       others.forEach(({ m, i }) => {
         const a = el('a', 'mini'); a.href = 'post.html?p=' + idOf(i);
-        const mi = (m.images || []).filter(Boolean);
-        if (mi.length) { const im = el('img'); im.src = mi[0]; im.alt = ''; im.loading = 'lazy'; a.appendChild(im); }
-        a.append(el('span', 't', m.title), el('span', 'e', String(m.body || '').replace(/\n+/g, ' ')));
+        const th = thumbOf(m);
+        if (th) { const im = el('img'); im.src = th; im.alt = ''; im.loading = 'lazy'; a.appendChild(im); }
+        a.append(el('span', 't', m.title), el('span', 'e', String(m.body || '').replace(/\[\[[^\]]+\]\]/g, '').replace(/\n+/g, ' ')));
         rec.appendChild(a);
       });
     }
@@ -178,6 +248,173 @@ footer{padding:32px 5%;text-align:center;font-family:'Cormorant Garamond',serif;
     lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
     if (imgs.length < 2) { document.getElementById('lb-prev').hidden = true; document.getElementById('lb-next').hidden = true; }
   }
+}
+</script>
+<script type="module">
+// ===== コメント機能（Firebase） =====
+const cfg = window.FIREBASE_CONFIG;
+const pageId = window.POST_PAGE_ID;
+const section = document.getElementById('comments');
+if (cfg && pageId) {
+  const V = '10.12.2';
+  const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+  const { getAuth, onAuthStateChanged, signInAnonymously, signInWithPopup, GoogleAuthProvider, signOut } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+  const { getFirestore, collection, query, where, onSnapshot, addDoc, updateDoc, doc, serverTimestamp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+
+  const app = initializeApp(cfg);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const col = collection(db, 'comments');
+  const ADMIN = window.ADMIN_UID || '';
+
+  section.hidden = false;
+  const list = document.getElementById('c-list');
+  const form = document.getElementById('c-form');
+  const adminBox = document.getElementById('c-admin');
+  let user = null;
+  let comments = [];
+  let openReply = null;   // 返信フォームを開いているコメントID
+  let confirmId = null;   // 「本当に削除？」を出しているコメントID
+
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const isAdmin = () => !!(user && ADMIN && user.uid === ADMIN);
+  const fmt = ts => {
+    if (!ts || !ts.toDate) return 'たった今';
+    const d = ts.toDate(); const z = x => String(x).padStart(2, '0');
+    return `${d.getFullYear()}.${z(d.getMonth() + 1)}.${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`;
+  };
+  try { document.getElementById('c-name').value = localStorage.getItem('c-name') || ''; } catch (e) {}
+
+  async function ensureUser() {
+    if (auth.currentUser) return auth.currentUser;
+    const r = await signInAnonymously(auth);
+    return r.user;
+  }
+
+  async function post(name, text, parentId) {
+    const u = await ensureUser();
+    await addDoc(col, { pageId, parentId: parentId || null, name, text, uid: u.uid, createdAt: serverTimestamp(), deleted: false, deletedBy: null });
+    try { localStorage.setItem('c-name', name); } catch (e) {}
+  }
+
+  async function remove(c, by) {
+    await updateDoc(doc(db, 'comments', c.id), { deleted: true, deletedBy: by, name: '', text: '' });
+  }
+
+  function makeForm(parentId, onDone) {
+    const f = el('form', 'c-form reply');
+    const nm = el('input'); nm.maxLength = 30; nm.placeholder = 'お名前'; nm.required = true; nm.setAttribute('aria-label', 'お名前');
+    try { nm.value = localStorage.getItem('c-name') || ''; } catch (e) {}
+    const tx = el('textarea'); tx.maxLength = 1000; tx.placeholder = '返信を書く…'; tx.required = true; tx.setAttribute('aria-label', '返信');
+    const row = el('div', 'row');
+    const ok = el('button', null, '返信する'); ok.type = 'submit';
+    const cancel = el('button', 'sub', 'キャンセル'); cancel.type = 'button';
+    cancel.addEventListener('click', () => { openReply = null; render(); });
+    row.append(ok, cancel);
+    const msg = el('p', 'c-msg'); msg.setAttribute('role', 'status');
+    f.append(el('div', 'row'), tx, row, msg); f.firstChild.appendChild(nm);
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = nm.value.trim(), text = tx.value.trim();
+      if (!name || !text) return;
+      ok.disabled = true; msg.textContent = '';
+      try { await post(name, text, parentId); onDone(); }
+      catch (err) { msg.textContent = '送信できませんでした。時間をおいてもう一度お試しください。'; ok.disabled = false; }
+    });
+    return f;
+  }
+
+  function item(c, isReply) {
+    const li = el('li', 'c-item');
+    if (c.deleted) {
+      li.appendChild(el('p', 'c-deleted', c.deletedBy === 'admin' ? 'このコメントは管理者によって削除されました' : 'このコメントは投稿者によって削除されました'));
+    } else {
+      const head = el('div', 'c-head');
+      head.append(el('span', 'c-name', c.name), el('span', 'c-date', fmt(c.createdAt)));
+      li.append(head, el('p', 'c-text', c.text));
+    }
+    const acts = el('div', 'c-actions');
+    if (!isReply) {
+      const rb = el('button', null, '返信'); rb.type = 'button';
+      rb.addEventListener('click', () => { openReply = openReply === c.id ? null : c.id; render(); });
+      acts.appendChild(rb);
+    }
+    if (!c.deleted) {
+      const mine = user && c.uid === user.uid;
+      const by = mine ? 'author' : (isAdmin() ? 'admin' : null);
+      if (by) {
+        const db_ = el('button', 'danger', confirmId === c.id ? '本当に削除する' : (by === 'admin' && !mine ? '削除（管理者）' : '削除'));
+        db_.type = 'button';
+        db_.addEventListener('click', async () => {
+          if (confirmId !== c.id) { confirmId = c.id; render(); return; }
+          confirmId = null;
+          try { await remove(c, by); } catch (err) { db_.textContent = '削除できませんでした'; }
+        });
+        acts.appendChild(db_);
+      }
+    }
+    if (acts.childNodes.length) li.appendChild(acts);
+    return li;
+  }
+
+  function render() {
+    list.textContent = '';
+    const roots = comments.filter(c => !c.parentId);
+    if (!comments.length) { list.appendChild(el('li', 'c-empty', 'まだコメントはありません。')); return; }
+    roots.forEach(c => {
+      const li = item(c, false);
+      const reps = comments.filter(r => r.parentId === c.id);
+      if (reps.length) {
+        const ul = el('ul', 'c-replies');
+        reps.forEach(r => ul.appendChild(item(r, true)));
+        li.appendChild(ul);
+      }
+      if (openReply === c.id) li.appendChild(makeForm(c.id, () => { openReply = null; render(); }));
+      list.appendChild(li);
+    });
+  }
+
+  function renderAdmin() {
+    const show = location.hash === '#admin' || (user && !user.isAnonymous);
+    adminBox.hidden = !show;
+    if (!show) return;
+    adminBox.textContent = '';
+    if (user && !user.isAnonymous) {
+      adminBox.append(el('span', null, isAdmin() ? '管理者としてログイン中' : 'ログイン中（管理者IDが未設定です）'));
+      if (!isAdmin()) { adminBox.append(el('span', null, 'あなたのID：')); adminBox.append(el('code', null, user.uid)); }
+      const out = el('button', null, 'ログアウト'); out.type = 'button';
+      out.addEventListener('click', () => signOut(auth));
+      adminBox.appendChild(out);
+    } else {
+      const inb = el('button', null, '管理者ログイン（Google）'); inb.type = 'button';
+      inb.addEventListener('click', async () => {
+        try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+        catch (err) { inb.textContent = 'ログインできませんでした（' + (err.code || 'error') + '）'; }
+      });
+      adminBox.appendChild(inb);
+    }
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = form.querySelector('button'); const msg = form.querySelector('.c-msg');
+    const nameEl = document.getElementById('c-name'), textEl = document.getElementById('c-text');
+    const name = nameEl.value.trim(), text = textEl.value.trim();
+    if (!name || !text) return;
+    btn.disabled = true; msg.textContent = '';
+    try { await post(name, text, null); textEl.value = ''; }
+    catch (err) { msg.textContent = '送信できませんでした。時間をおいてもう一度お試しください。'; }
+    btn.disabled = false;
+  });
+
+  onAuthStateChanged(auth, u => { user = u; render(); renderAdmin(); });
+  window.addEventListener('hashchange', renderAdmin);
+
+  onSnapshot(query(col, where('pageId', '==', pageId)), snap => {
+    comments = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => ((a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : Date.now()) - (b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : Date.now())));
+    render();
+  }, () => { list.textContent = ''; list.appendChild(el('li', 'c-empty', 'コメントを読み込めませんでした。')); });
 }
 </script>
 </body>

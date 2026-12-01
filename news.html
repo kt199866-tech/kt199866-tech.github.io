@@ -71,6 +71,7 @@ footer{padding:32px 5%;text-align:center;font-family:'Cormorant Garamond',serif;
 {
   const src = (typeof NEWS !== 'undefined' ? NEWS : []);
   const all = src.map((n, i) => ({ ...n, id: String(src.length - i) }));
+  const thumbOf = n => n.image || ((n.images || []).filter(Boolean)[0]) || ((String(n.body || '').match(/\[\[([^\]]+)\]\]/) || [])[1] || '').trim();
   const cards = document.getElementById('cards');
   const filters = document.getElementById('filters');
   const cats = ['すべて', ...new Set(all.map(n => n.category).filter(Boolean))];
@@ -83,12 +84,12 @@ footer{padding:32px 5%;text-align:center;font-family:'Cormorant Garamond',serif;
     if (!list.length) { cards.appendChild(el('p', 'empty', '記事はまだありません。')); return; }
     list.forEach(n => {
       const a = el('a', 'card'); a.href = 'post.html?p=' + n.id;
-      const imgs = (n.images || []).filter(Boolean);
-      if (imgs.length) { const im = el('img', 'thumb'); im.src = imgs[0]; im.alt = ''; im.loading = 'lazy'; a.appendChild(im); }
+      const th = thumbOf(n);
+      if (th) { const im = el('img', 'thumb'); im.src = th; im.alt = ''; im.loading = 'lazy'; a.appendChild(im); }
       const txt = el('div', 'txt');
       const by = el('p', 'by'); by.append('Kaetsu Tei', document.createElement('br'), n.date);
       txt.append(by, el('h2', null, n.title));
-      txt.appendChild(el('p', 'excerpt', String(n.body || '').replace(/\n+/g, ' ')));
+      txt.appendChild(el('p', 'excerpt', String(n.body || '').replace(/\[\[[^\]]+\]\]/g, '').replace(/\n+/g, ' ')));
       a.appendChild(txt);
       const foot = el('div', 'foot');
       foot.append(el('span', null, 'Read more →'), el('span', 'tag', n.category));
